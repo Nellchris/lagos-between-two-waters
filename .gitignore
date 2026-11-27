@@ -1,0 +1,10 @@
+# Raw imagery. The GeoTIFF scenes and the source photographs stay local:
+# ~90 MB, one file of 59 MB, and nothing the published site loads.
+# process-imagery.py rebuilds images/ from them.
+/*.tif
+/2013_Eko_Atlantic_*.jpg
+/Street_Flood*.jpg
+/eko atlantic*.jpg
+
+# Local dev-server config
+/.claude/

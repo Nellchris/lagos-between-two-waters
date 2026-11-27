@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagos, Between Two Waters</title>
+<meta name="description" content="A seven-page story about a city and its water. Built from Landsat, Sentinel-2 and open data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!--
+  IMAGE SWAP MAP - one file per page, drop into ./images/ and nothing else changes.
+  Each placeholder holds <img data-src="images/NN-name.jpg">. If the file is absent the
+  solid colour block and its italic caption remain. When the file loads, the caption
+  hides and the image fills the frame. See README.md.
+-->
+
+<main class="book" id="book">
+
+  <!-- 1 - COVER ............................................................ -->
+  <article class="page page--cover page--bleed page--dark" id="p1" aria-label="Cover">
+    <figure class="figure figure--bleed">
+      <img data-src="images/01-cover.jpg" alt="Sentinel-2 composite of Lagos: the lagoon, the barrier island and the Atlantic coast">
+      <figcaption class="figure__note">Satellite composite &mdash; Lagos lagoon and the Atlantic coast</figcaption>
+      <span class="figure__credit">Sentinel-2 / Copernicus</span>
+    </figure>
+    <div class="cover">
+      <h1 class="cover__title">Lagos,<br>Between<br>Two Waters</h1>
+      <p class="cover__sub">A seven-page story about a city and its water.</p>
+      <p class="cover__author">Nelson Christopher</p>
+    </div>
+    <p class="folio">1 / 7</p>
+  </article>
+
+  <!-- 2 - THE CITY THAT WASN&rsquo;T THERE ................................. -->
+  <article class="page" id="p2" aria-label="Page 2">
+    <figure class="figure figure--compare">
+      <div class="compare" style="--split:50%">
+        <div class="compare__pane compare__pane--a">
+          <img data-src="images/02a-1990.jpg" alt="Landsat, 2000: the Lekki peninsula largely undeveloped">
+          <span class="compare__year">2000</span>
+        </div>
+        <div class="compare__pane compare__pane--b">
+          <img data-src="images/02b-2024.jpg" alt="Landsat, 2024: the same frame built out to the coast">
+          <span class="compare__year">2024</span>
+        </div>
+        <span class="compare__handle" aria-hidden="true"></span>
+        <input class="compare__range" type="range" min="0" max="100" value="50"
+               aria-label="Compare the 2000 and 2024 coastline">
+      </div>
+      <figcaption class="figure__note">Landsat 1990 vs 2024 &mdash; Victoria Island and the Lekki coast</figcaption>
+      <span class="figure__credit">Landsat 7, 2000 &middot; Landsat 9, 2024 &mdash; USGS</span>
+    </figure>
+    <p class="hint" id="compareHint">&larr; Drag to compare &rarr;</p>
+    <div class="text">
+      <h2 class="text__head">The city that wasn&rsquo;t there</h2>
+      <p class="text__body">Lagos didn&rsquo;t just grow outward &mdash; it grew into the ocean. Twenty-four years of satellite data show a coastline that moves.</p>
+    </div>
+    <p class="folio">2 / 7</p>
+  </article>
+
+  <!-- 3 - BUILDING NEW GROUND ............................................. -->
+  <article class="page" id="p3" aria-label="Page 3">
+    <figure class="figure figure--photo">
+      <img data-src="images/03-eko-atlantic.jpg" alt="Aerial view of Eko Atlantic: a plateau of dredged sand behind its sea wall, the Lagos skyline beyond">
+      <figcaption class="figure__note">Eko Atlantic construction photo &mdash; CC BY, source pending</figcaption>
+      <span class="figure__credit">Eko Atlantic &mdash; ekoatlantic.com</span>
+    </figure>
+    <div class="text">
+      <h2 class="text__head">Building new ground</h2>
+      <p class="text__body">Eko Atlantic is 10 km&sup2; of sand dredged from the ocean floor, walled off, and sold as the future.</p>
+    </div>
+    <p class="folio">3 / 7</p>
+  </article>
+
+  <!-- 4 - TEN SQUARE KILOMETRES ........................................... -->
+  <article class="page" id="p4" aria-label="Page 4">
+    <figure class="figure">
+      <img data-src="images/04-reclaimed.jpg" alt="Sentinel-2: the reclaimed grid of Eko Atlantic behind its sea wall">
+      <figcaption class="figure__note">Sentinel-2, 2024 &mdash; current extent of reclaimed land</figcaption>
+      <span class="figure__credit">Sentinel-2 / Copernicus</span>
+    </figure>
+    <div class="text">
+      <h2 class="text__head">Ten square kilometres that didn&rsquo;t exist</h2>
+      <p class="text__body">By 2024, the new coastline is visible from space. What was open water is now real estate.</p>
+    </div>
+    <p class="folio">4 / 7</p>
+  </article>
+
+  <!-- 5 - THE WATER COMES THE OTHER WAY ................................... -->
+  <article class="page page--bleed" id="p5" aria-label="Page 5">
+    <figure class="figure figure--photo figure--bleed">
+      <img data-src="images/05-flooding.jpg" alt="A Lagos street under brown floodwater, traffic and pedestrians wading">
+      <figcaption class="figure__note">Flooded street, Lagos mainland &mdash; rainy season, photo pending</figcaption>
+      <span class="figure__credit">Omagxii, CC BY-SA 4.0 &mdash; Wikimedia Commons</span>
+    </figure>
+    <div class="text text--strip">
+      <h2 class="text__head">The water comes the other way</h2>
+      <p class="text__body">Three kilometres inland, the same city floods every rainy season. Drainage built for a million people serves twenty-three million.</p>
+    </div>
+    <p class="folio">5 / 7</p>
+  </article>
+
+  <!-- 6 - BELOW THE WATERLINE ............................................. -->
+  <article class="page" id="p6" aria-label="Page 6">
+    <figure class="figure">
+      <img data-src="images/06-elevation.png" alt="Elevation classified into five bands: the lagoon margins and barrier island sit lowest">
+      <figcaption class="figure__note">Satellite-derived elevation &mdash; metres above sea level, map pending</figcaption>
+      <div class="scale" aria-hidden="true">
+        <span class="scale__blocks"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="scale__labels"><span>0 m</span><span>5 m +</span></span>
+      </div>
+      <span class="figure__credit">Copernicus DEM / ESA</span>
+    </figure>
+    <div class="text">
+      <h2 class="text__head">Below the waterline</h2>
+      <p class="text__body">Much of Lagos sits less than two metres above sea level. The city grows faster than its infrastructure can follow.</p>
+    </div>
+    <p class="folio">6 / 7</p>
+  </article>
+
+  <!-- 7 - CLOSING ......................................................... -->
+  <article class="page page--dark page--closing" id="p7" aria-label="Page 7">
+    <figure class="figure">
+      <img data-src="images/07-closing.jpg" alt="Sentinel-2: the lagoon mouth, the barrier island and the open Atlantic">
+      <figcaption class="figure__note">Closing composite &mdash; lagoon, barrier island, ocean</figcaption>
+      <span class="figure__credit">Sentinel-2 / Copernicus</span>
+    </figure>
+    <div class="text">
+      <h2 class="text__head">Lagos doesn&rsquo;t fight water &mdash; it negotiates.</h2>
+      <p class="text__body">This storybook was built from Landsat, Sentinel-2, and open data. All satellite imagery processed in Google Earth Engine. Closing credits and photo attributions listed here.</p>
+      <div class="closing">
+        <p class="credits">Nelson Christopher</p>
+        <details class="more">
+          <summary class="more__link">Credits</summary>
+          <div class="more__panel">
+            <p><span class="more__key">Imagery</span> Landsat 7 and Landsat 9, USGS / NASA &middot; Sentinel-2, Copernicus / ESA &middot; Copernicus DEM, ESA</p>
+            <p><span class="more__key">Processing</span> Google Earth Engine</p>
+            <p><span class="more__key">Photographs</span> Eko Atlantic, ekoatlantic.com &middot; Flooded street, Lagos, Omagxii, CC BY-SA 4.0, via Wikimedia Commons</p>
+            <p><span class="more__key">Words and design</span> Nelson Christopher</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p class="folio">7 / 7</p>
+  </article>
+
+</main>
+
+<div class="edge edge--prev" aria-hidden="true"></div>
+<div class="edge edge--next" aria-hidden="true"></div>
+
+<button class="turn turn--prev" id="turnPrev" type="button" aria-label="Previous page">&#8592;</button>
+<button class="turn turn--next" id="turnNext" type="button" aria-label="Next page">&#8594;</button>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Lagos, Between Two Waters — editorial storybook
+   Static CSS. Mobile first; two-page spread from 1024px.
+   ========================================================================== */
+
+:root{
+  --paper:   #F5F3EE;
+  --ink:     #2A2A2A;
+  --navy:    #0A1628;
+  --navy-2:  #142741;
+  --photo:   #3A3A3A;
+  --amber:   #C2703E;
+  --rule:    rgba(42,42,42,.1);
+  --rule-dk: rgba(245,243,238,.18);
+  --fade:    260ms;
+  --pad:     clamp(20px,5vw,40px);
+  --pad-y:   clamp(18px,2.6vh,30px);  /* tighter than the side margin: the image gets the room */
+  --serif:  "Playfair Display", Georgia, serif;
+  --sans:   "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html,body{ height:100%; margin:0; }
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img{ display:block; max-width:100%; }
+
+/* --- book + page shell --------------------------------------------------- */
+
+.book{ position:fixed; inset:0; }
+
+.page{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  gap:clamp(12px,2.2vh,22px);
+  padding:var(--pad-y) var(--pad);
+  background:var(--paper);
+  opacity:0; pointer-events:none;
+  transform:scale(.98);
+  transition:opacity var(--fade) ease-in-out,
+             transform var(--fade) cubic-bezier(.2,.7,.3,1);
+  z-index:1;
+}
+.page.is-active{ opacity:1; pointer-events:auto; transform:scale(1); z-index:2; }
+
+.page--dark{ background:var(--navy); color:var(--paper); }
+
+/* --- figure -------------------------------------------------------------- */
+
+/* 65vh is the target height, and the floor on every page that can afford it.
+   Shrink is left enabled so a long text block can never push the folio off-screen. */
+.figure{
+  position:relative;
+  flex:1 1 65vh;
+  min-height:0;
+  margin:0;
+  background:var(--navy);
+  overflow:hidden;
+}
+.figure--photo{ background:var(--photo); }
+/* on a navy page the block needs its own tone, or it disappears into the paper */
+.page--dark .figure{ background:var(--navy-2); }
+.page--dark .figure--bleed{ background:var(--navy); }
+
+/* page 6 only: the classified map's top bin is the paper colour, so the map
+   would otherwise run off into the page. This gives it an edge. */
+#p6 .figure{ border:1px solid rgba(42,42,42,.15); }
+
+.figure img{
+  width:100%; height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 400ms ease;
+}
+.figure.has-image img{ opacity:1; }
+
+.figure__note{
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:min(30ch,78%);
+  margin:0;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(13px,1.6vh,15px);
+  line-height:1.5;
+  text-align:center;
+  color:rgba(245,243,238,.68);
+}
+.figure.has-image .figure__note{ display:none; }
+
+.figure__credit{
+  position:absolute; right:10px; bottom:8px;
+  font-size:10px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--paper);
+  opacity:.6;
+}
+
+/* full-bleed pages: cover and page 5. The image is the page; type sits on top. */
+.page--bleed{ padding:0; background:var(--navy); color:var(--paper); }
+.figure--bleed{ position:absolute; inset:0; flex:none; }
+.page--cover .figure__note{ top:30%; }
+.page--bleed .figure__credit{
+  top:14px; right:14px; bottom:auto;
+  z-index:2;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+
+/* the cover carries any satellite image, so the type gets its own ground */
+.page--cover .figure--bleed::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(to top,
+    rgba(10,22,40,.85) 0%, rgba(10,22,40,.4) 50%, transparent 100%);
+  pointer-events:none;
+}
+
+/* page 5: the pivot. Headline and body ride a dark strip along the bottom edge. */
+.text--strip{
+  position:relative;
+  z-index:2;
+  margin-top:auto;
+  min-height:80px;
+  background:rgba(10,22,40,.75);
+  padding:clamp(14px,2.2vh,20px) var(--pad) 46px;
+}
+.text--strip .text__head{ margin-bottom:.4em; }
+.text--strip .text__head::after{ margin-top:.5em; }
+
+/* --- comparison slider (page 2) ----------------------------------------- */
+
+.compare{ position:absolute; inset:0; }
+
+.compare__pane{ position:absolute; inset:0; }
+.compare__pane--a{ background:var(--navy); }
+.compare__pane--b{
+  background:var(--navy-2);
+  clip-path:inset(0 0 0 var(--split));
+}
+
+.compare__year{
+  position:absolute; top:12px;
+  font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--paper); opacity:.75;
+}
+.compare__pane--a .compare__year{ left:12px; }
+.compare__pane--b .compare__year{ right:12px; }
+
+.compare__handle{
+  position:absolute; top:0; bottom:0;
+  left:var(--split);
+  width:1px;
+  background:var(--amber);
+  z-index:3;
+}
+.compare__handle::after{
+  content:"";
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:26px; height:26px;
+  border:1px solid var(--amber);
+  background:var(--navy);
+}
+
+.compare__range{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  margin:0; padding:0;
+  -webkit-appearance:none; appearance:none;
+  background:transparent;
+  cursor:ew-resize;
+  z-index:4;
+}
+.compare__range::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:34px; height:100vh; background:transparent;
+}
+.compare__range::-moz-range-thumb{
+  width:34px; height:100vh; border:0; background:transparent;
+}
+.compare__range:focus-visible{ outline:1px solid var(--amber); outline-offset:-2px; }
+
+/* --- elevation key (page 6) --------------------------------------------- */
+
+.scale{
+  position:absolute; left:14px; bottom:14px;
+  width:min(150px,38%);
+  padding:8px;
+  background:rgba(10,22,40,.7);
+}
+.scale__blocks{ display:flex; height:6px; }
+.scale__blocks i{ flex:1; border:1px solid rgba(245,243,238,.3); }
+.scale__blocks i:nth-child(1){ background:#1a0a00; }
+.scale__blocks i:nth-child(2){ background:#8B4513; }
+.scale__blocks i:nth-child(3){ background:#C2703E; }
+.scale__blocks i:nth-child(4){ background:#D4A574; }
+.scale__blocks i:nth-child(5){ background:#F5F3EE; }
+.scale__labels{
+  display:flex; justify-content:space-between;
+  margin-top:5px;
+  font-size:10px; letter-spacing:.08em;
+  color:var(--paper); opacity:.6;
+}
+.figure.has-image .scale{ display:none; }
+#p6 .figure.has-image .scale{ display:block; }
+
+/* page 2: a quiet standing hint under the slider. It stays for the whole visit,
+   so a reader arriving at any point still knows the frame is draggable. */
+.hint{
+  flex:0 0 auto;
+  margin:6px 0 0;
+  font-family:var(--sans);
+  font-size:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-align:center;
+  color:rgba(42,42,42,.45);
+}
+
+/* --- text block --------------------------------------------------------- */
+
+.text{ flex:0 0 auto; }
+
+.text__head{
+  margin:0 0 .5em;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(1.75rem,5.6vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.02em;
+  max-width:22ch;
+  text-wrap:balance;
+}
+.text__head::after{
+  content:"";
+  display:block;
+  width:40px; height:2px;
+  margin-top:.62em;
+  background:var(--amber);
+}
+
+.text__body{
+  margin:0;
+  font-size:clamp(16px,1.9vh,18px);
+  line-height:1.65;
+  max-width:46ch;
+  color:inherit;
+}
+.page--dark .text__body,
+.page--bleed .text__body{ color:rgba(245,243,238,.86); }
+
+/* --- closing credits (page 7) ------------------------------------------- */
+
+/* the closing line shares the folio's baseline, out of the flex column, so the
+   image keeps its 65vh on the page carrying the longest body copy */
+.closing{
+  position:absolute;
+  left:0; right:0; bottom:14px;
+  padding-left:var(--pad);
+  padding-right:calc(var(--pad) + 34px); /* the next arrow owns that corner */
+  z-index:3;
+  pointer-events:none;        /* the page still turns on a click out here... */
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+}
+.closing .more{ pointer-events:auto; } /* ...only the link itself takes one */
+
+.page--closing .folio{        /* stays dead centre between the two */
+  position:absolute; left:0; right:0; bottom:14px;
+  z-index:2;
+}
+/* reserve the band the closing line sits in, so the body never runs into it */
+.page--closing{ padding-bottom:calc(var(--pad-y) + 24px); }
+
+.credits{
+  margin:0;
+  font-size:10px;
+  line-height:1.9;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--amber);
+  max-width:46ch;
+}
+
+.more{ position:relative; flex:0 0 auto; }
+
+.more__link{
+  display:inline-block;
+  padding-bottom:2px;
+  border-bottom:1px solid var(--amber);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--amber);
+  cursor:pointer;
+  list-style:none;
+}
+.more__link::-webkit-details-marker{ display:none; }
+.more__link::marker{ content:""; }
+.more[open] .more__link{ opacity:.55; }
+
+/* the panel opens upward over the image, so the page never reflows */
+.more__panel{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 12px);
+  width:min(46ch,76vw);
+  padding:16px 18px;
+  background:var(--navy-2);
+  border:1px solid rgba(245,243,238,.18);
+}
+.more__panel p{
+  margin:0 0 .7em;
+  font-size:10px;
+  line-height:1.8;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(245,243,238,.8);
+}
+.more__panel p:last-child{ margin-bottom:0; }
+.more__key{ color:var(--amber); }
+
+/* --- cover type --------------------------------------------------------- */
+
+.cover{
+  position:relative;
+  z-index:2;
+  margin-top:auto;
+  padding:var(--pad);
+  padding-bottom:calc(var(--pad) + 46px); /* clear the folio and the turn arrows */
+}
+.cover__title{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(4.5rem,13vw,5.5rem);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  color:var(--paper);
+}
+.cover__sub{
+  margin:1.1em 0 0;
+  max-width:30ch;
+  font-size:1rem;
+  letter-spacing:.15em;
+  line-height:1.6;
+  color:rgba(245,243,238,.78);
+}
+.cover__author{
+  margin:1.6em 0 0;
+  font-size:1rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--amber);
+}
+
+/* --- folio -------------------------------------------------------------- */
+
+.folio{
+  flex:0 0 auto;
+  margin:0;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--amber);
+}
+.page--bleed .folio{
+  position:absolute; left:0; right:0; bottom:16px;
+  z-index:3;
+}
+
+/* --- navigation --------------------------------------------------------- */
+
+.edge{
+  position:fixed; top:0; bottom:64px;
+  width:12vw; max-width:120px;
+  z-index:3;
+  cursor:pointer;
+}
+.edge--prev{ left:0; }
+.edge--next{ right:0; }
+
+.turn{
+  position:fixed; bottom:14px;
+  width:44px; height:44px;
+  display:grid; place-items:center;
+  z-index:5;
+  border:0; padding:0;
+  border-radius:50%;
+  background:rgba(194,112,62,.15);
+  color:var(--amber);
+  font-size:2rem;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color 180ms ease, color 180ms ease;
+}
+.turn:hover{ background:rgba(194,112,62,.3); }
+.turn:focus-visible{ outline:1px solid var(--amber); outline-offset:2px; }
+.turn[disabled]{ opacity:.25; cursor:default; }
+.turn[disabled]:hover{ background:rgba(194,112,62,.15); }
+
+/* script.js flags whichever arrow is standing on a full-bleed page */
+.turn--on-bleed{ color:#fff; background:rgba(255,255,255,.15); }
+.turn--on-bleed:hover{ background:rgba(255,255,255,.3); }
+.turn--on-bleed:focus-visible{ outline-color:#fff; }
+.turn--prev{ left:4px; }
+.turn--next{ right:4px; }
+
+/* --- desktop: two-page spread ------------------------------------------- */
+
+@media (min-width:1024px){
+  :root{ --pad:clamp(40px,4.2vw,72px); }
+
+  /* left-hand pages: 2, 4, 6 (children 2, 4, 6) */
+  .page:nth-child(even){ right:50%; }
+  /* right-hand pages: 3, 5, 7 */
+  .page:nth-child(odd):not(:first-child){ left:50%; }
+
+  .page:nth-child(even)::after{
+    content:"";
+    position:absolute; top:0; bottom:0; right:0;
+    width:1px;
+    background:var(--rule);
+  }
+  .page--dark:nth-child(even)::after{ background:var(--rule-dk); }
+
+  .page:nth-child(even){ padding-right:calc(var(--pad) * .62); }
+  .page:nth-child(odd):not(:first-child){ padding-left:calc(var(--pad) * .62); }
+  .page--bleed{ padding:0; } /* page 5 keeps its bleed inside the spread */
+  /* on the spread only the outer edge carries an arrow, so the line aligns inward */
+  .page--closing .closing{ padding-left:calc(var(--pad) * .62); }
+
+  .text__head{ font-size:clamp(1.9rem,2.6vw,2.9rem); }
+  .cover__title{ font-size:clamp(7rem,7.6vw,8rem); }
+  .cover__sub{ font-size:1rem; }
+  .cover{ max-width:62%; }
+
+  .figure__note{ font-size:15px; width:min(34ch,70%); }
+  .edge{ width:7vw; }
+}
+
+
+@media (prefers-reduced-motion:reduce){
+  .page,.figure img,.turn{ transition:none; }
+  .page,.page.is-active{ transform:none; }
+}
